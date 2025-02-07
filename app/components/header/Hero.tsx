@@ -1,11 +1,12 @@
 import RightArrow from "@/lib/Icons/RightArrow";
+import { cn } from "@/lib/utils";
 import Link from "next/link";
 
 function Hero() {
   return (
-    <section className="border-b ">
-      <div className="container-wrapper mx-auto w-full">
-        <div className="max-w-[1536px] px-4 mx-auto flex flex-col items-start gap-1 py-8 md:py-10 lg:py-12">
+    <section className={cn("border-grid border-b")}>
+      <div className="container-wrapper">
+        <div className="container flex flex-col items-start gap-1 py-8 md:py-10 lg:py-12">
           <Link
             href="#"
             className="group mb-2 inline-flex items-center px-0.5 text-sm font-medium"

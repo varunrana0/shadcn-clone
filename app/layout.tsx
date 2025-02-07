@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { cn } from "@/lib/utils";
 
 const geistSans = Geist({
+  adjustFontFallback: true,
+  display: "auto",
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
@@ -25,9 +28,16 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={cn(
+          "min-h-svh bg-background font-sans antialiased",
+          `${geistSans.variable} ${geistMono.variable} antialiased`
+        )}
       >
-        {children}
+        <div vaul-drawer-wrapper="">
+          <div className="relative flex min-h-svh flex-col bg-background">
+            {children}
+          </div>
+        </div>
       </body>
     </html>
   );

@@ -1,24 +1,18 @@
+"use client";
+
 import GitHubIcon from "@/lib/Icons/GitHubIcon";
 import ThemeSwitcher from "@/lib/Icons/ThemeSwitcher";
+import { cn } from "@/lib/utils";
 import Link from "next/link";
-
-const links = [
-  { name: "Docs", href: "#" },
-  { name: "Components", href: "#" },
-  { name: "Blocks", href: "#" },
-  { name: "Charts", href: "#" },
-  { name: "Themes", href: "#" },
-  { name: "Colors", href: "#" },
-];
+import { usePathname } from "next/navigation";
 
 function Header() {
+  const pathname = usePathname();
+
   return (
-    <div
-      data-wrapper
-      className="border-grid sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60"
-    >
-      <div className="container-wrapper mx-auto w-full">
-        <div className="h-14 px-4  flex items-center">
+    <header className="border-grid sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="container-wrapper">
+        <div className="container flex h-14 items-center">
           <div className="mr-4 hidden md:flex">
             <Link href="/" className="mr-4 flex items-center gap-2 lg:mr-6">
               <svg
@@ -55,15 +49,74 @@ function Header() {
               </span>
             </Link>
             <nav className="flex items-center gap-4 text-sm xl:gap-6">
-              {links.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className="transition-colors hover:text-foreground/80 text-foreground/80"
-                >
-                  {link.name}
-                </Link>
-              ))}
+              <Link
+                href="/docs"
+                className={cn(
+                  "transition-colors hover:text-foreground/80",
+                  pathname === "/docs"
+                    ? "text-foreground"
+                    : "text-foreground/80"
+                )}
+              >
+                Docs
+              </Link>
+              <Link
+                href="/docs/components"
+                className={cn(
+                  "transition-colors hover:text-foreground/80",
+                  pathname?.startsWith("/docs/components") &&
+                    !pathname?.startsWith("/docs/component/chart")
+                    ? "text-foreground"
+                    : "text-foreground/80"
+                )}
+              >
+                Components
+              </Link>
+              <Link
+                href="/blocks"
+                className={cn(
+                  "transition-colors hover:text-foreground/80",
+                  pathname?.startsWith("/blocks")
+                    ? "text-foreground"
+                    : "text-foreground/80"
+                )}
+              >
+                Blocks
+              </Link>
+              <Link
+                href="/charts"
+                className={cn(
+                  "transition-colors hover:text-foreground/80",
+                  pathname?.startsWith("/docs/component/chart") ||
+                    pathname?.startsWith("/charts")
+                    ? "text-foreground"
+                    : "text-foreground/80"
+                )}
+              >
+                Charts
+              </Link>
+              <Link
+                href="/themes"
+                className={cn(
+                  "transition-colors hover:text-foreground/80",
+                  pathname?.startsWith("/themes")
+                    ? "text-foreground"
+                    : "text-foreground/80"
+                )}
+              >
+                Themes
+              </Link>
+              <Link
+                href="/colors"
+                className={cn(
+                  "transition-colors hover:text-foreground/80",
+                  pathname?.startsWith("/colors")
+                    ? "text-foreground"
+                    : "text-foreground/80"
+                )}
+              >
+                Colors
+              </Link>
             </nav>
           </div>
           <button
@@ -117,7 +170,7 @@ function Header() {
           </div>
         </div>
       </div>
-    </div>
+    </header>
   );
 }
 
